@@ -906,6 +906,56 @@ textarea { resize: vertical; min-height: 80px; }
 .whatsapp-note { font-size:12px; color:var(--text3); line-height:1.45; margin-top:6px; }
 .sync-status { font-size:12px; color:var(--text2); margin-top:8px; line-height:1.45; }
 
+
+
+/* ══════════════════════════════════════
+   ATIVIDADES DIÁRIAS POR PAVIMENTO
+══════════════════════════════════════ */
+.act-summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.act-stat { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 8px; text-align:center; box-shadow:var(--shadow); }
+.act-stat-num { font-family:'Barlow Condensed',sans-serif; font-size:30px; font-weight:900; color:var(--red); line-height:1; }
+.act-stat-lbl { font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--text3); margin-top:4px; }
+.act-form-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; box-shadow:var(--shadow); }
+.act-template-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.act-chip { border:1px solid var(--border); background:var(--surface); color:var(--text2); border-radius:999px; padding:6px 10px; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; cursor:pointer; }
+.act-chip:hover { border-color:var(--red); color:var(--red); }
+.act-group { margin-bottom:12px; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--surface); box-shadow:var(--shadow); }
+.act-group-header { background:var(--surface3); padding:10px 12px; display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.act-group-title { font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--red); }
+.act-group-sub { font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; color:var(--text2); }
+.act-card { border-top:1px solid var(--border); padding:12px; }
+.act-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.act-title { font-size:14px; font-weight:700; color:var(--text); line-height:1.25; }
+.act-meta { font-size:11px; color:var(--text3); margin-top:4px; line-height:1.4; }
+.act-status { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:800; letter-spacing:.7px; text-transform:uppercase; border-radius:999px; padding:3px 7px; background:#eef4fb; color:#145080; margin-top:7px; }
+.act-status.done { background:#e8f5ee; color:#1a5c2e; }
+.act-status.warn { background:#fef3e7; color:#8c4e00; }
+.act-status.stop { background:#fde8e8; color:#a81717; }
+.act-progress-line { display:flex; gap:8px; align-items:center; margin-top:9px; }
+.act-progress-wrap { height:8px; background:var(--surface3); border-radius:999px; overflow:hidden; flex:1; }
+.act-progress-bar { height:100%; background:var(--red); border-radius:999px; width:0%; }
+.act-progress-num { font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:900; color:var(--red); min-width:38px; text-align:right; }
+.act-actions { display:flex; gap:4px; flex-shrink:0; }
+.act-report-page { background:#fff; color:#111; padding:24px; font-family:Arial, sans-serif; border:1px solid #ddd; border-radius:6px; }
+.act-report-header { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:3px solid #cc1f1f; padding-bottom:12px; margin-bottom:16px; }
+.act-report-logo { width:48px; height:48px; background:#cc1f1f; color:#fff; border-radius:4px; display:flex; align-items:center; justify-content:center; font-weight:900; }
+.act-report-title { font-size:16px; font-weight:800; color:#cc1f1f; margin:0; text-transform:uppercase; }
+.act-report-sub { font-size:10px; color:#777; margin-top:3px; }
+.act-report-floor { margin:12px 0 6px; padding:7px 10px; background:#f5f5f5; border-left:4px solid #cc1f1f; font-size:13px; font-weight:800; color:#cc1f1f; }
+.act-report-item { border:1px solid #ddd; border-radius:4px; padding:8px 10px; margin-bottom:7px; page-break-inside:avoid; }
+.act-report-item-title { font-size:12px; font-weight:800; }
+.act-report-item-meta { font-size:10px; color:#555; margin-top:4px; line-height:1.5; }
+.act-report-progress { height:6px; background:#e8e8e8; border-radius:999px; margin-top:7px; overflow:hidden; }
+.act-report-progress div { height:100%; background:#cc1f1f; }
+.act-report-footer { margin-top:16px; padding-top:10px; border-top:1px solid #ddd; font-size:10px; color:#999; text-align:center; }
+@media(max-width:620px){
+  .act-summary-grid { grid-template-columns:repeat(2,1fr); }
+  .act-card-top { align-items:flex-start; }
+  .act-actions { flex-direction:column; }
+  .nav-btn { font-size:8px; letter-spacing:.35px; padding:9px 2px; }
+  .nav-btn .nav-icon { font-size:18px; }
+}
+
 </style>
 <body>
 
@@ -951,6 +1001,7 @@ textarea { resize: vertical; min-height: 80px; }
     <div class="sec-label">Ações rápidas</div>
     <div class="dash-actions">
       <button class="dash-action" onclick="setPage('diario')"><div class="dash-action-icon">👷</div><div class="dash-action-title">Efetivo</div><div class="dash-action-sub">lançar hoje</div></button>
+      <button class="dash-action" onclick="setPage('atividades')"><div class="dash-action-icon">🏗️</div><div class="dash-action-title">Atividades</div><div class="dash-action-sub">por pavimento</div></button>
       <button class="dash-action" onclick="setPage('ri');setTimeout(()=>riToggleForm(),80)"><div class="dash-action-icon">⚠️</div><div class="dash-action-title">Nova RI</div><div class="dash-action-sub">registrar foto</div></button>
       <button class="dash-action" onclick="setPage('busca')"><div class="dash-action-icon">🔎</div><div class="dash-action-title">Buscar</div><div class="dash-action-sub">apto/pasta</div></button>
       <button class="dash-action" onclick="setPage('arquivos')"><div class="dash-action-icon">📁</div><div class="dash-action-title">Arquivos</div><div class="dash-action-sub">relatórios</div></button>
@@ -968,6 +1019,10 @@ textarea { resize: vertical; min-height: 80px; }
         <div class="sec-label" style="margin-bottom:8px">Andamento das RIs</div>
         <div class="dash-list"><strong id="db-ri-progress-text">0 de 0 corrigidas</strong></div>
         <div class="dash-progress-wrap"><div class="dash-progress-bar" id="db-ri-progress-bar"></div></div>
+      </div>
+      <div class="dash-card full">
+        <div class="sec-label" style="margin-bottom:8px">Atividades de hoje</div>
+        <div class="dash-list" id="db-activities-summary">Nenhuma atividade lançada hoje.</div>
       </div>
     </div>
   </div>
@@ -1120,6 +1175,114 @@ textarea { resize: vertical; min-height: 80px; }
 
 </div>
 </div><!-- /page-diario -->
+
+<!-- PAGE: ATIVIDADES DIÁRIAS -->
+<div class="page" id="page-atividades">
+<div class="container">
+  <div class="section">
+    <div class="sec-label">Data do resumo</div>
+    <div class="date-tools">
+      <div>
+        <label class="field-label">Selecionar data</label>
+        <input type="date" id="act-date" onchange="actChangeDate(this.value)">
+      </div>
+      <button class="btn btn-gray" onclick="actCopyPreviousDay()">Copiar último resumo</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Resumo rápido</div>
+    <div class="act-summary-grid">
+      <div class="act-stat"><div class="act-stat-num" id="act-cnt-total">0</div><div class="act-stat-lbl">Atividades</div></div>
+      <div class="act-stat"><div class="act-stat-num" id="act-cnt-floors">0</div><div class="act-stat-lbl">Pavimentos</div></div>
+      <div class="act-stat"><div class="act-stat-num" id="act-cnt-avg">0%</div><div class="act-stat-lbl">Progresso médio</div></div>
+      <div class="act-stat"><div class="act-stat-num" id="act-cnt-done">0</div><div class="act-stat-lbl">Concluídas</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Atividades cadastradas</div>
+    <div class="act-form-card">
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Adicionar atividade à lista</label>
+          <div class="company-add">
+            <input id="act-new-template-name" type="text" placeholder="Ex: Pintura interna, contrapiso, limpeza fina..." onkeydown="if(event.key==='Enter')actAddTemplate()">
+            <button class="btn btn-red btn-sm" onclick="actAddTemplate()">+ Incluir</button>
+          </div>
+        </div>
+        <div class="form-row2">
+          <div>
+            <label class="field-label">Status padrão</label>
+            <input id="act-new-template-status" type="text" placeholder="Ex: Em andamento, selando, finalizando...">
+          </div>
+          <div>
+            <label class="field-label">Progresso inicial (%)</label>
+            <input id="act-new-template-progress" type="number" min="0" max="100" value="0">
+          </div>
+        </div>
+        <div>
+          <label class="field-label">Lista disponível</label>
+          <div class="company-tags" id="act-template-tags">
+            <span class="empty-tags">Nenhuma atividade personalizada cadastrada ainda.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Nova atividade</div>
+    <div class="act-form-card">
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Selecionar atividade cadastrada</label>
+          <select id="act-template-select" onchange="actSelectTemplateFromSelect(this.value)">
+            <option value="">— selecionar atividade —</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Atividade</label>
+          <input id="act-name" type="text" placeholder="Ex: Pintura interna, drywall, cerâmica...">
+          <div class="act-template-row">
+            <button class="act-chip" onclick="actUseTemplate('Pintura Interna','Selando',25)">Pintura</button>
+            <button class="act-chip" onclick="actUseTemplate('Gesso / Forro','Executando estrutura',40)">Gesso</button>
+            <button class="act-chip" onclick="actUseTemplate('Drywall','Fechamento de placas',50)">Drywall</button>
+            <button class="act-chip" onclick="actUseTemplate('Cerâmica','Assentamento',35)">Cerâmica</button>
+            <button class="act-chip" onclick="actUseTemplate('Impermeabilização','Regularização',20)">Impermeab.</button>
+            <button class="act-chip" onclick="actUseTemplate('Elétrica','Passagem de cabos',45)">Elétrica</button>
+          </div>
+        </div>
+        <div class="form-row2">
+          <div><label class="field-label">Pavimento</label><select id="act-floor"></select></div>
+          <div><label class="field-label">Status atual</label><input id="act-status" type="text" placeholder="Ex: Selando, massa corrida, finalizando..."></div>
+        </div>
+        <div class="form-row2">
+          <div><label class="field-label">Progresso (%)</label><input id="act-progress" type="number" min="0" max="100" value="0"></div>
+          <div><label class="field-label">Responsável / empreiteira</label><input id="act-resp" type="text" placeholder="Opcional"></div>
+        </div>
+        <div><label class="field-label">Observação</label><textarea id="act-obs" placeholder="Ex: faltou material, equipe parcial, liberado para próxima etapa..."></textarea></div>
+        <button class="btn btn-red btn-full" id="act-save-btn" onclick="actSaveItem()">Salvar atividade</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Atividades por pavimento</div>
+    <div id="act-list"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Resumo / Compartilhar</div>
+    <div class="export-grid">
+      <button class="exp-btn" onclick="actCopyText()"><span>📋</span>Copiar</button>
+      <button class="exp-btn" onclick="actSendWhatsApp()"><span>💬</span>WhatsApp</button>
+      <button class="exp-btn" onclick="actOpenReportPreview()"><span>📄</span>PDF</button>
+    </div>
+  </div>
+</div>
+</div><!-- /page-atividades -->
+
 
 
 <!-- PAGE: RELATÓRIOS DE INCOERÊNCIAS -->
@@ -1525,6 +1688,27 @@ textarea { resize: vertical; min-height: 80px; }
   </div>
 </div>
 
+
+
+<!-- MODAL: RESUMO DE ATIVIDADES -->
+<div class="overlay" id="act-pdf-overlay" onclick="if(event.target===this)actCloseReport()">
+  <div class="modal" style="max-height:92vh;padding:0;overflow:hidden;border-radius:10px 10px 0 0">
+    <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+      <span style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Resumo diário de atividades</span>
+      <button class="modal-close" onclick="actCloseReport()">✕</button>
+    </div>
+    <div style="padding:14px;overflow-y:auto;max-height:calc(88vh - 100px)">
+      <div id="act-report-preview"></div>
+      <div class="pdf-action-grid">
+        <button class="btn btn-gray" onclick="actCloseReport()">Fechar</button>
+        <button class="btn btn-red" onclick="actSaveCurrentReport()">Salvar no app</button>
+        <button class="btn btn-gray" onclick="actDownloadCurrentPDF()">Salvar PDF</button>
+        <button class="btn btn-red" onclick="actShareCurrentReport()">Compartilhar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -1535,6 +1719,9 @@ textarea { resize: vertical; min-height: 80px; }
   </button>
   <button class="nav-btn" id="nav-diario" onclick="setPage('diario')">
     <span class="nav-icon">📋</span>Efetivo
+  </button>
+  <button class="nav-btn" id="nav-atividades" onclick="setPage('atividades')">
+    <span class="nav-icon">🏗️</span>Ativ.
   </button>
   <button class="nav-btn" id="nav-ri" onclick="setPage('ri')">
     <span class="nav-icon">⚠️</span>RIs
@@ -1678,6 +1865,7 @@ function setPage(page) {
   const headers = {
     dashboard: ['DB','Dashboard','Resumo da Obra'],
     diario: [appSettings.logo || 'DO', appSettings.obra || 'Diário de Obra','Controle de Efetivo'],
+    atividades: ['AT','Atividades','Resumo por Pavimento'],
     ri:     ['RI','Rel. de Incoerências', appSettings.empresa || 'ROCONTEC'],
     arquivos: ['AR','Arquivos','Pastas e Relatórios'],
     config: ['⚙','Configurações','Obra, listas e backup'],
@@ -2678,6 +2866,7 @@ setPage = function(page){
   const headers = {
     dashboard: ['DB','Dashboard','Resumo da Obra'],
     diario: [appSettings.logo || 'DO', appSettings.obra || 'Diário de Obra','Controle de Efetivo'],
+    atividades: ['AT','Atividades','Resumo por Pavimento'],
     ri: ['RI','Rel. de Incoerências', appSettings.empresa || 'ROCONTEC'],
     arquivos: ['AR','Arquivos','Pastas e Relatórios'],
     busca: ['🔎','Busca Geral','Localizar informações'],
@@ -2688,6 +2877,7 @@ setPage = function(page){
   const h = headers[page] || headers.dashboard;
   qs('logoMark').textContent = h[0]; qs('headerTitle').textContent = h[1]; qs('headerSub').textContent = h[2];
   if(page==='ri') riRender();
+  if(page==='atividades') actRender();
   if(page==='arquivos') renderArquivos();
   if(page==='config') { fillConfigFields(); fillSyncSettings(); }
   if(page==='busca') renderGlobalSearch();
@@ -3082,6 +3272,346 @@ try { populateHistCompanySelect(); renderEfetivoHistorico(); fillSyncSettings();
 
 
 
+
+
+/* ════════════════════════════════════════
+   ATIVIDADES DIÁRIAS POR PAVIMENTO
+════════════════════════════════════════ */
+const ACT_KEY_PREFIX = 'dob_atividades_v1_';
+const ACT_REPORTS_KEY = 'dob_activity_reports_v1';
+const ACT_TEMPLATES_KEY = 'dob_activity_templates_v1';
+const ACT_DEFAULT_TEMPLATES = [
+  {name:'Pintura Interna', status:'Selando', progress:25},
+  {name:'Pintura Externa', status:'Preparando base', progress:15},
+  {name:'Massa Corrida', status:'Aplicando massa', progress:30},
+  {name:'Gesso / Forro', status:'Executando estrutura', progress:40},
+  {name:'Drywall', status:'Fechamento de placas', progress:50},
+  {name:'Cerâmica', status:'Assentamento', progress:35},
+  {name:'Contrapiso', status:'Executando regularização', progress:30},
+  {name:'Impermeabilização', status:'Regularização', progress:20},
+  {name:'Elétrica', status:'Passagem de cabos', progress:45},
+  {name:'Hidráulica', status:'Executando pontos', progress:35},
+  {name:'Esquadrias / Caixilhos', status:'Instalação', progress:30},
+  {name:'Bancadas', status:'Instalação', progress:30},
+  {name:'Limpeza Fina', status:'Em execução', progress:20}
+];
+let selectedActDate = new Date().toISOString().slice(0,10);
+let actItems = [];
+let actEditId = null;
+let activityReports = [];
+let actCurrentReport = null;
+let actCustomTemplates = [];
+
+try { activityReports = JSON.parse(localStorage.getItem(ACT_REPORTS_KEY) || '[]'); } catch(e) { activityReports = []; }
+try { actCustomTemplates = JSON.parse(localStorage.getItem(ACT_TEMPLATES_KEY) || '[]'); } catch(e) { actCustomTemplates = []; }
+
+function actKey(date = selectedActDate){ return ACT_KEY_PREFIX + date; }
+function actSave(){ localStorage.setItem(actKey(), JSON.stringify(actItems)); }
+function actLoad(){ try { actItems = JSON.parse(localStorage.getItem(actKey()) || '[]'); } catch(e) { actItems = []; } }
+function actSaveReports(){ localStorage.setItem(ACT_REPORTS_KEY, JSON.stringify(activityReports)); }
+function actDateBR(d){ return dashboardFmtDateBR ? dashboardFmtDateBR(d) : fmtDateBR(d); }
+function actCleanFileName(s){ return String(s || 'resumo').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'_').replace(/^_|_$/g,''); }
+function actClampProgress(v){ v = parseInt(v); if(isNaN(v)) return 0; return Math.max(0, Math.min(100, v)); }
+function actPopulateFloorSelect(){
+  const sel = qs('act-floor'); if(!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = PAVIMENTOS.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+  if(cur && PAVIMENTOS.includes(cur)) sel.value = cur;
+  else if(PAVIMENTOS.length) sel.value = PAVIMENTOS[0];
+}
+function actTemplateNameKey(name){ return safeLower(String(name || '').trim()); }
+function actSaveTemplates(){ localStorage.setItem(ACT_TEMPLATES_KEY, JSON.stringify(actCustomTemplates)); }
+function actAllTemplates(){
+  const seen = new Set();
+  const out = [];
+  [...ACT_DEFAULT_TEMPLATES, ...actCustomTemplates].forEach(t=>{
+    const name = String(t?.name || '').trim();
+    const key = actTemplateNameKey(name);
+    if(!name || seen.has(key)) return;
+    seen.add(key);
+    out.push({name, status: String(t.status || '').trim() || 'Em andamento', progress: actClampProgress(t.progress)});
+  });
+  return out;
+}
+function actPopulateTemplateSelect(){
+  const sel = qs('act-template-select'); if(!sel) return;
+  const cur = sel.value;
+  const list = actAllTemplates();
+  sel.innerHTML = '<option value="">— selecionar atividade —</option>' + list.map((t,i)=>`<option value="${i}">${escapeHtml(t.name)}</option>`).join('');
+  if(cur !== '' && list[parseInt(cur)]) sel.value = cur;
+}
+function actRenderTemplateTags(){
+  const el = qs('act-template-tags'); if(!el) return;
+  if(!actCustomTemplates.length){
+    el.innerHTML = '<span class="empty-tags">Nenhuma atividade personalizada cadastrada ainda.</span>';
+    return;
+  }
+  el.innerHTML = actCustomTemplates.map((t,i)=>`<div class="c-tag">${escapeHtml(t.name)}<button onclick="actRemoveTemplate(${i})" title="Remover">×</button></div>`).join('');
+}
+function actRefreshTemplatesUI(){ actPopulateTemplateSelect(); actRenderTemplateTags(); }
+function actAddTemplate(){
+  const name = (qs('act-new-template-name')?.value || '').trim();
+  if(!name){ showToast('Informe o nome da atividade'); return; }
+  const exists = actAllTemplates().some(t=>actTemplateNameKey(t.name) === actTemplateNameKey(name));
+  if(exists){ showToast('Atividade já cadastrada'); return; }
+  actCustomTemplates.push({
+    name,
+    status: (qs('act-new-template-status')?.value || '').trim() || 'Em andamento',
+    progress: actClampProgress(qs('act-new-template-progress')?.value)
+  });
+  ['act-new-template-name','act-new-template-status'].forEach(id=>{ if(qs(id)) qs(id).value=''; });
+  if(qs('act-new-template-progress')) qs('act-new-template-progress').value = 0;
+  actSaveTemplates(); actRefreshTemplatesUI();
+  showToast('Atividade cadastrada ✓');
+}
+function actRemoveTemplate(i){
+  actCustomTemplates.splice(i,1);
+  actSaveTemplates(); actRefreshTemplatesUI();
+  showToast('Atividade removida');
+}
+function actSelectTemplateFromSelect(v){
+  if(v === '') return;
+  const t = actAllTemplates()[parseInt(v)];
+  if(!t) return;
+  actUseTemplate(t.name, t.status, t.progress);
+}
+try {
+  const _refreshFloorSelectsAct = refreshFloorSelects;
+  refreshFloorSelects = function(){ _refreshFloorSelectsAct(); actPopulateFloorSelect(); };
+} catch(e) {}
+function actInit(){
+  const dateInp = qs('act-date'); if(dateInp) dateInp.value = selectedActDate;
+  actPopulateFloorSelect(); actRefreshTemplatesUI(); actLoad(); actRender();
+}
+function actChangeDate(val){
+  if(!val) return;
+  actSave(); selectedActDate = val;
+  const dateInp = qs('act-date'); if(dateInp) dateInp.value = selectedActDate;
+  actLoad(); actRender(); updateDashboard();
+}
+function actUseTemplate(name,status,progress){
+  if(qs('act-name')) qs('act-name').value = name || '';
+  if(qs('act-status')) qs('act-status').value = status || '';
+  if(qs('act-progress')) qs('act-progress').value = progress ?? 0;
+}
+function actResetForm(){
+  actEditId = null;
+  ['act-name','act-status','act-resp','act-obs'].forEach(id=>{ if(qs(id)) qs(id).value=''; });
+  if(qs('act-template-select')) qs('act-template-select').value = '';
+  if(qs('act-progress')) qs('act-progress').value = 0;
+  if(qs('act-save-btn')) qs('act-save-btn').textContent = 'Salvar atividade';
+}
+function actSaveItem(){
+  const name = (qs('act-name')?.value || '').trim();
+  if(!name){ showToast('Informe a atividade'); return; }
+  const item = {
+    id: actEditId || Date.now(),
+    name,
+    floor: qs('act-floor')?.value || '',
+    status: (qs('act-status')?.value || '').trim() || 'Em andamento',
+    progress: actClampProgress(qs('act-progress')?.value),
+    resp: (qs('act-resp')?.value || '').trim(),
+    obs: (qs('act-obs')?.value || '').trim(),
+    updatedAt: new Date().toISOString()
+  };
+  const idx = actItems.findIndex(x=>String(x.id)===String(item.id));
+  if(idx >= 0) actItems[idx] = item; else actItems.push(item);
+  actSave(); actResetForm(); actRender(); updateDashboard();
+  showToast('Atividade salva ✓');
+}
+function actEditItem(id){
+  const item = actItems.find(x=>String(x.id)===String(id)); if(!item) return;
+  actEditId = item.id;
+  if(qs('act-name')) qs('act-name').value = item.name || '';
+  if(qs('act-floor')) qs('act-floor').value = item.floor || PAVIMENTOS[0] || '';
+  if(qs('act-status')) qs('act-status').value = item.status || '';
+  if(qs('act-progress')) qs('act-progress').value = item.progress || 0;
+  if(qs('act-resp')) qs('act-resp').value = item.resp || '';
+  if(qs('act-obs')) qs('act-obs').value = item.obs || '';
+  if(qs('act-save-btn')) qs('act-save-btn').textContent = 'Atualizar atividade';
+  qs('act-name')?.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function actDeleteItem(id){
+  if(!confirm('Remover esta atividade do resumo?')) return;
+  actItems = actItems.filter(x=>String(x.id)!==String(id));
+  actSave(); actRender(); updateDashboard(); showToast('Atividade removida');
+}
+function actStatusClass(item){
+  const s = safeLower(item.status + ' ' + item.obs);
+  if((+item.progress||0) >= 100 || s.includes('finaliz') || s.includes('conclu')) return 'done';
+  if(s.includes('paralis') || s.includes('imped') || s.includes('aguard')) return 'stop';
+  if(s.includes('aten') || s.includes('pend')) return 'warn';
+  return '';
+}
+function actStats(items = actItems){
+  const total = items.length;
+  const floors = unique(items.map(x=>x.floor)).length;
+  const avg = total ? Math.round(items.reduce((s,x)=>s+(+x.progress||0),0)/total) : 0;
+  const done = items.filter(x=>(+x.progress||0)>=100 || safeLower(x.status).includes('finaliz') || safeLower(x.status).includes('conclu')).length;
+  return {total,floors,avg,done};
+}
+function actRender(){
+  if(qs('act-date')) qs('act-date').value = selectedActDate;
+  actPopulateFloorSelect();
+  const st = actStats();
+  const set=(id,v)=>{ if(qs(id)) qs(id).textContent = v; };
+  set('act-cnt-total', st.total); set('act-cnt-floors', st.floors); set('act-cnt-avg', st.avg+'%'); set('act-cnt-done', st.done);
+  const list = qs('act-list'); if(!list) return;
+  if(!actItems.length){ list.innerHTML = '<div class="empty-state"><div class="icon">🏗️</div>Nenhuma atividade registrada para esta data.<br>Inclua as frentes por pavimento acima.</div>'; return; }
+  const groups = {};
+  actItems.forEach(i=>{ const f=i.floor || 'Sem pavimento'; (groups[f] ||= []).push(i); });
+  const keys = Object.keys(groups).sort((a,b)=>{
+    const ia=PAVIMENTOS.indexOf(a), ib=PAVIMENTOS.indexOf(b);
+    if(ia>=0 && ib>=0) return ia-ib; if(ia>=0) return -1; if(ib>=0) return 1; return a.localeCompare(b);
+  });
+  list.innerHTML = keys.map(floor=>{
+    const its = groups[floor].sort((a,b)=>a.name.localeCompare(b.name));
+    const avg = Math.round(its.reduce((s,x)=>s+(+x.progress||0),0)/its.length);
+    return `<div class="act-group"><div class="act-group-header"><div class="act-group-title">📍 ${escapeHtml(floor)}</div><div class="act-group-sub">${its.length} atividade(s) · ${avg}% médio</div></div>${its.map(item=>`
+      <div class="act-card"><div class="act-card-top"><div style="flex:1;min-width:0"><div class="act-title">${escapeHtml(item.name)}</div><div class="act-meta">${item.resp?`👷 ${escapeHtml(item.resp)} · `:''}Atualizado ${new Date(item.updatedAt||Date.now()).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div><span class="act-status ${actStatusClass(item)}">${escapeHtml(item.status||'Em andamento')}</span>${item.obs?`<div class="act-meta" style="margin-top:7px">📝 ${escapeHtml(item.obs)}</div>`:''}<div class="act-progress-line"><div class="act-progress-wrap"><div class="act-progress-bar" style="width:${actClampProgress(item.progress)}%"></div></div><div class="act-progress-num">${actClampProgress(item.progress)}%</div></div></div><div class="act-actions"><button class="icon-btn" onclick="actEditItem(${item.id})" title="Editar">✏️</button><button class="icon-btn" onclick="actDeleteItem(${item.id})" title="Excluir">✕</button></div></div></div>`).join('')}</div>`;
+  }).join('');
+}
+function actCopyPreviousDay(){
+  const base = new Date(selectedActDate+'T12:00:00');
+  for(let i=1;i<=30;i++){
+    const prev = new Date(base); prev.setDate(base.getDate()-i);
+    const key = ACT_KEY_PREFIX + prev.toISOString().slice(0,10);
+    let arr=[]; try{ arr=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){}
+    if(arr.length){
+      actItems = arr.map(x=>({...x, id:Date.now()+Math.random(), updatedAt:new Date().toISOString()}));
+      actSave(); actRender(); updateDashboard(); showToast('Resumo copiado do último dia ✓'); return;
+    }
+  }
+  showToast('Nenhum resumo anterior encontrado');
+}
+function actGroupedItems(items = actItems){
+  const groups = {};
+  items.forEach(i=>{ const f=i.floor || 'Sem pavimento'; (groups[f] ||= []).push(i); });
+  return Object.keys(groups).sort((a,b)=>{
+    const ia=PAVIMENTOS.indexOf(a), ib=PAVIMENTOS.indexOf(b);
+    if(ia>=0 && ib>=0) return ia-ib; if(ia>=0) return -1; if(ib>=0) return 1; return a.localeCompare(b);
+  }).map(f=>[f, groups[f]]);
+}
+function actGenerateText(){
+  const st=actStats();
+  const obra = appSettings?.obra || 'Diário de Obra';
+  const lines = [`━━━━━━━━━━━━━━━━━━━━━━━━━━`, `🏗️ RESUMO DIÁRIO DE ATIVIDADES`, `🏢 ${obra}`, `📅 ${actDateBR(selectedActDate)}`, `━━━━━━━━━━━━━━━━━━━━━━━━━━`, `Atividades: ${st.total} · Pavimentos: ${st.floors} · Progresso médio: ${st.avg}%`];
+  actGroupedItems().forEach(([floor, items])=>{
+    lines.push(`\n📍 ${String(floor).toUpperCase()}`);
+    items.forEach((item,idx)=>{
+      lines.push(`${idx+1}. ${item.name}`);
+      lines.push(`   Status: ${item.status || 'Em andamento'} · Progresso: ${actClampProgress(item.progress)}%`);
+      if(item.resp) lines.push(`   Responsável: ${item.resp}`);
+      if(item.obs) lines.push(`   Obs.: ${item.obs}`);
+    });
+  });
+  lines.push(`\n━━━━━━━━━━━━━━━━━━━━━━━━━━`);
+  return lines.join('\n');
+}
+async function actCopyText(){
+  if(!actItems.length){ showToast('Nenhuma atividade para copiar'); return; }
+  try { await navigator.clipboard.writeText(actGenerateText()); showToast('Resumo copiado ✓'); }
+  catch(e){ showToast('Erro ao copiar'); }
+}
+function actSendWhatsApp(){
+  if(!actItems.length){ showToast('Nenhuma atividade para enviar'); return; }
+  const enc = encodeURIComponent(actGenerateText());
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(mobile) window.location.href = 'https://wa.me/?text=' + enc;
+  else window.open('https://web.whatsapp.com/send?text=' + enc, '_blank');
+}
+function actReportTitle(date = selectedActDate){ return `Resumo_Atividades_${actDateBR(date).replaceAll('/','-')}`; }
+function actGenerateReportHtml(){
+  const st=actStats(); const obra = appSettings?.obra || 'Diário de Obra'; const emp = appSettings?.empresa || 'ROCONTEC';
+  let html = `<div class="act-report-page"><div class="act-report-header"><div style="display:flex;gap:12px;align-items:center"><div class="act-report-logo">AT</div><div><h2 class="act-report-title">Resumo Diário de Atividades</h2><div class="act-report-sub">${escapeHtml(obra)} · ${escapeHtml(emp)}</div></div></div><div style="text-align:right"><div class="act-report-title" style="font-size:14px">${actDateBR(selectedActDate)}</div><div class="act-report-sub">${st.total} atividade(s) · ${st.floors} pavimento(s) · ${st.avg}% médio</div></div></div>`;
+  actGroupedItems().forEach(([floor, items])=>{
+    html += `<div class="act-report-floor">📍 ${escapeHtml(floor)} — ${items.length} atividade(s)</div>`;
+    items.forEach((item,idx)=>{
+      html += `<div class="act-report-item"><div class="act-report-item-title">${idx+1}. ${escapeHtml(item.name)}</div><div class="act-report-item-meta"><strong>Status:</strong> ${escapeHtml(item.status||'Em andamento')} · <strong>Progresso:</strong> ${actClampProgress(item.progress)}%${item.resp?` · <strong>Responsável:</strong> ${escapeHtml(item.resp)}`:''}${item.obs?`<br><strong>Observação:</strong> ${escapeHtml(item.obs)}`:''}</div><div class="act-report-progress"><div style="width:${actClampProgress(item.progress)}%"></div></div></div>`;
+    });
+  });
+  html += `<div class="act-report-footer">Relatório gerado pelo sistema Diário de Obra · ${new Date().toLocaleString('pt-BR')}</div></div>`;
+  return html;
+}
+function actOpenReportPreview(){
+  if(!actItems.length){ showToast('Nenhuma atividade para gerar relatório'); return; }
+  actCurrentReport = { id:'act_'+Date.now(), type:'atividades', title:actReportTitle(), date:selectedActDate, count:actItems.length, html:actGenerateReportHtml(), text:actGenerateText(), createdAt:new Date().toISOString() };
+  qs('act-report-preview').innerHTML = actCurrentReport.html;
+  qs('act-pdf-overlay').classList.add('open');
+}
+function actCloseReport(){ qs('act-pdf-overlay')?.classList.remove('open'); }
+function actSaveCurrentReport(){
+  if(!actCurrentReport){ showToast('Gere o relatório primeiro'); return; }
+  if(!activityReports.some(r=>r.id===actCurrentReport.id)) activityReports.unshift(actCurrentReport);
+  actSaveReports(); renderArquivos(); showToast('Resumo salvo em Arquivos ✓');
+}
+function actOpenSavedReport(id){
+  const report = activityReports.find(r=>String(r.id)===String(id)); if(!report){ showToast('Resumo não encontrado'); return; }
+  actCurrentReport = report; qs('act-report-preview').innerHTML = report.html; qs('act-pdf-overlay').classList.add('open');
+}
+function actDeleteSavedReport(id){
+  activityReports = activityReports.filter(r=>String(r.id)!==String(id)); actSaveReports(); renderArquivos(); updateDashboard(); showToast('Resumo removido');
+}
+function actReportMeta(r){ return `${r.createdAt ? fmtDT(r.createdAt) : ''} · ${r.count||0} atividade(s) · ${actDateBR(r.date)}`; }
+async function actDownloadCurrentPDF(){
+  if(!actCurrentReport){ showToast('Abra ou gere um resumo primeiro'); return; }
+  const element = document.createElement('div'); element.innerHTML = actCurrentReport.html; document.body.appendChild(element); element.style.position='fixed'; element.style.left='-9999px'; element.style.top='0'; element.style.width='800px';
+  try {
+    await html2pdf().set({ margin: 8, filename: actCleanFileName(actCurrentReport.title)+'.pdf', image:{type:'jpeg', quality:0.98}, html2canvas:{scale:2, useCORS:true}, jsPDF:{unit:'mm', format:'a4', orientation:'portrait'} }).from(element).save();
+  } catch(e){
+    const w=window.open('','_blank'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(actCurrentReport.title)}</title></head><body>${actCurrentReport.html}</body></html>`); w.document.close(); setTimeout(()=>w.print(),450);
+  } finally { element.remove(); }
+}
+async function actShareCurrentReport(){
+  if(!actCurrentReport){ actOpenReportPreview(); if(!actCurrentReport) return; }
+  try {
+    if(navigator.share){ await navigator.share({ title: actCurrentReport.title, text: actCurrentReport.text }); return; }
+  } catch(e) {}
+  const enc=encodeURIComponent(actCurrentReport.text || actGenerateText());
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if(mobile) window.location.href='https://wa.me/?text='+enc; else window.open('https://web.whatsapp.com/send?text='+enc,'_blank');
+}
+
+// Integra Atividades aos Arquivos e Busca Geral
+try {
+  const _renderArquivosBeforeAct = renderArquivos;
+  renderArquivos = function(){
+    _renderArquivosBeforeAct();
+    const totalReports = (riSavedReports?.length || 0) + (activityReports?.length || 0);
+    if(qs('arq-cnt-reports')) qs('arq-cnt-reports').textContent = totalReports;
+    const reportEl = qs('arq-report-list'); if(!reportEl) return;
+    const q = safeLower(qs('arq-search')?.value).trim();
+    const filtered = activityReports.filter(r=>!q || safeLower([r.title, r.date, actReportMeta(r), r.text].join(' ')).includes(q));
+    if(filtered.length){
+      if(!(riSavedReports||[]).length) reportEl.innerHTML = '';
+      reportEl.innerHTML += `<div style="margin:14px 0 8px" class="sec-label">Resumos de atividades</div>` + filtered.map(r=>`
+        <div class="saved-report-card full-width"><div><div class="saved-report-title">🏗️ ${escapeHtml(r.title || 'Resumo de Atividades')}</div><div class="saved-report-meta">${escapeHtml(actReportMeta(r))}</div></div><div class="saved-report-actions wrap"><button class="btn btn-gray btn-sm" onclick="actOpenSavedReport('${r.id}')">Abrir</button><button class="btn btn-gray btn-sm" onclick="actOpenSavedReport('${r.id}'); setTimeout(()=>actDownloadCurrentPDF(),300)">Salvar PDF</button><button class="btn btn-red btn-sm" onclick="actOpenSavedReport('${r.id}'); setTimeout(()=>actShareCurrentReport(),300)">Compartilhar</button><button class="btn-remove" onclick="actDeleteSavedReport('${r.id}')">Excluir</button></div></div>`).join('');
+    } else if(q && (riSavedReports||[]).length===0) {
+      reportEl.innerHTML = '<div class="empty-state">Nenhum relatório encontrado.</div>';
+    }
+  };
+} catch(e) {}
+try {
+  const _renderGlobalSearchBeforeAct = renderGlobalSearch;
+  renderGlobalSearch = function(){
+    const q=safeLower(qs('global-search')?.value).trim();
+    _renderGlobalSearchBeforeAct();
+    const el=qs('global-search-results'); if(!el || !q) return;
+    const results=[];
+    Object.keys(localStorage).filter(k=>k.startsWith(ACT_KEY_PREFIX)).forEach(k=>{
+      let arr=[]; try{arr=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+      arr.forEach(a=>{ const hay=[a.name,a.floor,a.status,a.resp,a.obs,k].join(' '); if(safeLower(hay).includes(q)) results.push({type:'Atividade', title:a.name, meta:`${k.replace(ACT_KEY_PREFIX,'')} · ${a.floor} · ${a.status} · ${a.progress}%`, action:`setPage('atividades'); actChangeDate('${k.replace(ACT_KEY_PREFIX,'')}')`}); });
+    });
+    activityReports.forEach(r=>{ const hay=[r.title,r.date,actReportMeta(r),r.text].join(' '); if(safeLower(hay).includes(q)) results.push({type:'Resumo', title:r.title, meta:actReportMeta(r), action:`actOpenSavedReport('${r.id}')`}); });
+    if(results.length){
+      const add = results.slice(0,30).map(r=>`<div class="search-result-card"><div class="search-result-top"><div><div class="search-result-title">${escapeHtml(r.title)}</div><div class="search-result-meta">${escapeHtml(r.type)} · ${escapeHtml(r.meta)}</div></div><button class="btn btn-gray btn-sm" onclick="${r.action}">Abrir</button></div></div>`).join('');
+      if(el.innerHTML.includes('Nenhum resultado encontrado')) el.innerHTML = add; else el.innerHTML += add;
+    }
+  };
+} catch(e) {}
+try { actInit(); } catch(e) {}
+
+
 /* ════════════════════════════════════════
    DASHBOARD MELHORADO — INÍCIO
 ════════════════════════════════════════ */
@@ -3167,6 +3697,24 @@ updateDashboard = function(){
   setDashHtml('db-worker-by-company', compRows.length ? compRows.map(([c,n])=>`<div class="dash-list-item"><div><div class="dash-list-title">${escapeHtml(c)}</div><div class="dash-list-meta">Efetivo lançado hoje</div></div><span class="dash-pill blue">${n}</span></div>`).join('') : 'Nenhum efetivo lançado hoje.');
 
   setDashHtml('db-files-summary', `<div class="dash-list-item"><div><div class="dash-list-title">${reports.length} relatório(s) salvo(s)</div><div class="dash-list-meta">${folders.length} pasta(s) cadastrada(s)</div></div><span class="dash-pill green">Arquivos</span></div>`);
+};
+
+
+// Complemento do dashboard para atividades diárias
+const _dashboardUpdateBeforeActivities = updateDashboard;
+updateDashboard = function(){
+  _dashboardUpdateBeforeActivities();
+  const today = new Date().toISOString().slice(0,10);
+  let acts=[]; try{ acts=JSON.parse(localStorage.getItem(ACT_KEY_PREFIX+today)||'[]'); }catch(e){}
+  const st = actStats(acts);
+  const el = qs('db-activities-summary');
+  if(el){
+    if(!acts.length) el.innerHTML = 'Nenhuma atividade lançada hoje.';
+    else {
+      const top = [...acts].sort((a,b)=>(+a.progress||0)-(+b.progress||0)).slice(0,4);
+      el.innerHTML = `<strong>${st.total} atividade(s) · ${st.floors} pavimento(s) · ${st.avg}% médio</strong>` + top.map(a=>`<div class="dash-list-item"><div><div class="dash-list-title">${escapeHtml(a.name)}</div><div class="dash-list-meta">${escapeHtml(a.floor||'Sem pavimento')} · ${escapeHtml(a.status||'Em andamento')}</div></div><span class="dash-pill blue">${actClampProgress(a.progress)}%</span></div>`).join('');
+    }
+  }
 };
 updateDashboard();
 </script>
